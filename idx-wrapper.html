@@ -277,6 +277,35 @@ body.has-sticky{padding-bottom:84px}
 .idx-wrap{padding-top:32px;padding-bottom:72px}
 </style>
 <style id="nov12-footer">.legal.legal2{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;justify-content:space-between;opacity:1;font-size:.8rem}.legal2 .l-txt{opacity:.82;display:flex;flex-direction:column;gap:4px}.legal2 .eho{display:inline-flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:600;letter-spacing:.01em}.legal2 .eho img{width:auto;height:46px;background:#fff;padding:4px;border-radius:4px}.legal2 .f-social{display:inline-flex;gap:14px}.legal2 .f-social a{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid rgba(248,240,223,.4);border-radius:50%;color:var(--cream)}.legal2 .f-social a:hover{background:rgba(248,240,223,.14)}.legal2 .f-social svg{width:18px;height:18px;fill:currentColor}.legal2 .l-links{display:inline-flex;flex-wrap:wrap;gap:4px 18px;margin-top:2px}.legal2 .l-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}@media(max-width:640px){.legal.legal2{flex-direction:column;align-items:flex-start}}</style>
+<style id="nov30-search">
+/* Nov 30: Search homes in the top bar. Outlined like the Menu button so Let's talk stays the one solid button.
+   Icon only from 480px to 1279px (where the bar is tight), icon and words from 1280px. Phones: first link in the menu. */
+.nav-search{display:none;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;padding:0 12px;margin-left:auto;
+  color:var(--cream);border:1px solid rgba(248,240,223,.45);text-decoration:none;font-family:var(--sans);font-size:.68rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.nav-search:hover,.nav-search:focus-visible{background:rgba(248,240,223,.12);border-color:var(--cream);color:var(--cream)}
+.nav-search svg{flex:none}
+.nav-search span{display:none}
+.nav-search + .nav-cta{margin-left:10px!important}
+@media(min-width:480px){.nav-search{display:inline-flex}}
+@media(min-width:1060px){.nav-search{margin-left:22px}}
+@media(min-width:1280px){.nav-search{padding:0 18px}.nav-search span{display:inline}}
+.mobile-panel a.mp-search{display:flex;align-items:center;gap:10px}
+.mobile-panel a.mp-search svg{width:18px;height:18px}
+</style>
+<style id="nov30-idx-search">
+/* Nov 30: simpler home search. The basic search shows the six fields most people use
+   (place, price, home type, beds, baths); the rest open under "More filters". */
+#IDX-searchForm:not(.inh-open) .inh-more{display:none!important}
+#IDX-searchForm .inh-more-row{flex:0 0 100%;width:100%;max-width:100%;padding:0 12px;margin:0 0 24px;box-sizing:border-box}
+#IDX-searchForm .inh-more-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px;background:transparent;
+  border:1.5px solid #003E51;border-radius:0;color:#003E51;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;cursor:pointer}
+#IDX-searchForm .inh-more-btn:hover,#IDX-searchForm .inh-more-btn:focus-visible{background:rgba(0,62,81,.06)}
+#IDX-searchForm .inh-more-btn svg{transition:transform .15s ease}
+#IDX-searchForm.inh-open .inh-more-btn svg{transform:rotate(180deg)}
+@media(max-width:767px){#IDX-searchForm .inh-more-row{padding:0}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -284,10 +313,11 @@ body.has-sticky{padding-bottom:84px}
   <div class="nav-in">
     <a class="nav-logo" href="https://joshjonesshimmer.github.io/inhabit-previews/option-1-light-editorial.html"><img src="https://joshjonesshimmer.github.io/inhabit-previews/assets/inhabit-horizontal-orange-cream.png" alt="Inhabit Real Estate, home"></a>
     <nav aria-label="Main"><ul class="nav-links"><li><a href="https://joshjonesshimmer.github.io/inhabit-previews/buying.html">Buying</a></li><li><a href="https://joshjonesshimmer.github.io/inhabit-previews/selling.html">Selling</a></li><li><a href="https://joshjonesshimmer.github.io/inhabit-previews/sell-and-buy.html">Sell and Buy</a></li><li class="has-sub"><a href="https://joshjonesshimmer.github.io/inhabit-previews/team.html">Our Team</a><ul class="sub"><li><a href="https://joshjonesshimmer.github.io/inhabit-previews/our-story.html">Our Story</a></li><li><a href="https://joshjonesshimmer.github.io/inhabit-previews/careers.html">Careers</a></li></ul></li><li class="has-sub"><a href="https://joshjonesshimmer.github.io/inhabit-previews/community.html">Community</a><ul class="sub"><li><a href="https://joshjonesshimmer.github.io/inhabit-previews/events.html">Events</a></li></ul></li><li><a href="https://joshjonesshimmer.github.io/inhabit-previews/need-advice.html">Need Advice?</a></li></ul></nav>
+    <a class="nav-search" href="https://inhabitthetriangle.idxbroker.com/idx/search/basic" aria-label="Search homes" title="Search homes"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search homes</span></a>
     <a class="btn nav-cta" href="https://joshjonesshimmer.github.io/inhabit-previews/contact.html">Let&rsquo;s talk</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel">Menu</button>
   </div>
-  <nav id="mobile-panel" class="mobile-panel" aria-label="Main, mobile"><a href="https://joshjonesshimmer.github.io/inhabit-previews/buying.html">Buying</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/selling.html">Selling</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/sell-and-buy.html">Sell and Buy</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/team.html">Our Team</a><a class="sub-link" href="https://joshjonesshimmer.github.io/inhabit-previews/our-story.html">Our Story</a><a class="sub-link" href="https://joshjonesshimmer.github.io/inhabit-previews/careers.html">Careers</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/community.html">Community</a><a class="sub-link" href="https://joshjonesshimmer.github.io/inhabit-previews/events.html">Events</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/need-advice.html">Need Advice?</a><a href="https://inhabitthetriangle.idxbroker.com/idx/search/basic" aria-current="page">Browse homes</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/contact.html">Let’s talk</a></nav>
+  <nav id="mobile-panel" class="mobile-panel" aria-label="Main, mobile"><a class="mp-search" href="https://inhabitthetriangle.idxbroker.com/idx/search/basic"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> Search homes</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/buying.html">Buying</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/selling.html">Selling</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/sell-and-buy.html">Sell and Buy</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/team.html">Our Team</a><a class="sub-link" href="https://joshjonesshimmer.github.io/inhabit-previews/our-story.html">Our Story</a><a class="sub-link" href="https://joshjonesshimmer.github.io/inhabit-previews/careers.html">Careers</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/community.html">Community</a><a class="sub-link" href="https://joshjonesshimmer.github.io/inhabit-previews/events.html">Events</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/need-advice.html">Need Advice?</a><a href="https://joshjonesshimmer.github.io/inhabit-previews/contact.html">Let’s talk</a></nav>
 </header>
 <main id="main">
 <div class="wrap idx-wrap">
@@ -323,5 +353,45 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList
 function update(){nav.classList.toggle('glass',window.scrollY>80);}
 update();window.addEventListener('scroll',update,{passive:true});})();
 </script><script>document.body.classList.add('has-sticky');</script>
+<script>
+/* Nov 30: simpler home search and plainer sign-up wording on IDX pages.
+   Hides nothing unless the page looks exactly as expected (8 or more search fields). */
+(function(){
+ function simplify(){
+  if(!/\/idx\/search\/basic/.test(location.pathname))return true;
+  var f=document.getElementById('IDX-searchForm');if(!f)return false;
+  if(f.getAttribute('data-inh'))return true;
+  var g=[].slice.call(f.querySelectorAll('.IDX-control-group'));
+  if(g.length<8)return false;
+  var keep=6,extra=g.slice(keep),used=false;
+  extra.forEach(function(el){
+   [].forEach.call(el.querySelectorAll('select'),function(s){if(s.multiple?s.selectedOptions.length:s.selectedIndex>0)used=true;});
+   [].forEach.call(el.querySelectorAll('input[type=text],input[type=number],input:not([type])'),function(i){if(i.value&&i.value.trim())used=true;});
+   el.classList.add('inh-more');});
+  f.setAttribute('data-inh','1');
+  var row=document.createElement('div');row.className='inh-more-row';
+  var b=document.createElement('button');b.type='button';b.className='inh-more-btn';b.setAttribute('aria-expanded','false');
+  b.innerHTML='<span>More filters</span><svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  row.appendChild(b);g[keep].parentNode.insertBefore(row,g[keep]);
+  function set(open){f.classList.toggle('inh-open',open);b.setAttribute('aria-expanded',String(open));b.firstChild.textContent=open?'Fewer filters':'More filters';}
+  b.addEventListener('click',function(){set(!f.classList.contains('inh-open'));});
+  set(used||/modifySearch=true/.test(location.search));
+  return true;}
+ var OLD='To create an account, fill out the following form:',
+     NEW='Create a free account to save your favorite homes and searches. A friendly member of the Inhabit team may reach out to help with your search.',
+     fromSave=0;
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#saveSearch"],#IDX-saveSearch');if(a)fromSave=Date.now();},true);
+ function words(){
+  [].forEach.call(document.querySelectorAll('[role="dialog"]'),function(d){
+   [].forEach.call(d.querySelectorAll('p'),function(p){if(p.textContent.trim()===OLD)p.textContent=NEW;});
+   if(Date.now()-fromSave<4000)[].forEach.call(d.querySelectorAll('*'),function(el){
+    if(el.childElementCount===0&&el.textContent.trim()==='Sign Up')el.textContent='Save this search';});});}
+ var tries=0,done=false;
+ function run(){try{if(!done)done=simplify();words();}catch(e){}}
+ run();
+ var mo=new MutationObserver(function(){run();});
+ mo.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

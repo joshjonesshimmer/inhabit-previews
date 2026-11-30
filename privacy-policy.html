@@ -267,6 +267,22 @@ body.has-sticky{padding-bottom:84px}
 .legal-doc li{margin-bottom:.6em}
 .legal-doc > :first-child{margin-top:0}
 .legal-doc > :last-child{margin-bottom:0}.legal-doc ul{padding-left:1.3em;margin:0 0 1em}.legal-doc a{color:var(--deep,#A3502B);text-decoration:underline}.legal-doc .meta{opacity:.8}</style>
+<style id="nov30-search">
+/* Nov 30: Search homes in the top bar. Outlined like the Menu button so Let's talk stays the one solid button.
+   Icon only from 480px to 1279px (where the bar is tight), icon and words from 1280px. Phones: first link in the menu. */
+.nav-search{display:none;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;padding:0 12px;margin-left:auto;
+  color:var(--cream);border:1px solid rgba(248,240,223,.45);text-decoration:none;font-family:var(--sans);font-size:.68rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.nav-search:hover,.nav-search:focus-visible{background:rgba(248,240,223,.12);border-color:var(--cream);color:var(--cream)}
+.nav-search svg{flex:none}
+.nav-search span{display:none}
+.nav-search + .nav-cta{margin-left:10px!important}
+@media(min-width:480px){.nav-search{display:inline-flex}}
+@media(min-width:1060px){.nav-search{margin-left:22px}}
+@media(min-width:1280px){.nav-search{padding:0 18px}.nav-search span{display:inline}}
+.mobile-panel a.mp-search{display:flex;align-items:center;gap:10px}
+.mobile-panel a.mp-search svg{width:18px;height:18px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -274,10 +290,11 @@ body.has-sticky{padding-bottom:84px}
   <div class="nav-in">
     <a class="nav-logo" href="option-1-light-editorial.html"><img src="https://joshjonesshimmer.github.io/inhabit-previews/assets/inhabit-horizontal-orange-cream.png" alt="Inhabit Real Estate, home"></a>
     <nav aria-label="Main"><ul class="nav-links"><li><a href="buying.html">Buying</a></li><li><a href="selling.html">Selling</a></li><li><a href="sell-and-buy.html">Sell and Buy</a></li><li class="has-sub"><a href="team.html">Our Team</a><ul class="sub"><li><a href="our-story.html">Our Story</a></li><li><a href="careers.html">Careers</a></li></ul></li><li class="has-sub"><a href="community.html">Community</a><ul class="sub"><li><a href="events.html">Events</a></li></ul></li><li><a href="need-advice.html">Need Advice?</a></li></ul></nav>
+    <a class="nav-search" href="https://inhabitthetriangle.idxbroker.com/idx/search/basic" aria-label="Search homes" title="Search homes"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search homes</span></a>
     <a class="btn nav-cta" href="contact.html">Let&rsquo;s talk</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel">Menu</button>
   </div>
-  <nav id="mobile-panel" class="mobile-panel" aria-label="Main, mobile"><a href="buying.html">Buying</a><a href="selling.html">Selling</a><a href="sell-and-buy.html">Sell and Buy</a><a href="team.html">Our Team</a><a class="sub-link" href="our-story.html">Our Story</a><a class="sub-link" href="careers.html">Careers</a><a href="community.html">Community</a><a class="sub-link" href="events.html">Events</a><a href="need-advice.html">Need Advice?</a><a href="https://inhabitthetriangle.idxbroker.com/idx/search/basic">Browse homes</a><a href="contact.html">Let’s talk</a></nav>
+  <nav id="mobile-panel" class="mobile-panel" aria-label="Main, mobile"><a class="mp-search" href="https://inhabitthetriangle.idxbroker.com/idx/search/basic"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> Search homes</a><a href="buying.html">Buying</a><a href="selling.html">Selling</a><a href="sell-and-buy.html">Sell and Buy</a><a href="team.html">Our Team</a><a class="sub-link" href="our-story.html">Our Story</a><a class="sub-link" href="careers.html">Careers</a><a href="community.html">Community</a><a class="sub-link" href="events.html">Events</a><a href="need-advice.html">Need Advice?</a><a href="contact.html">Let’s talk</a></nav>
 </header>
 <main id="main">
 <div class="wrap">
@@ -396,6 +413,10 @@ body.has-sticky{padding-bottom:84px}
 <h2>Links to Other Websites</h2>
 <p>Our Service may contain links to other websites that are not operated by Us. If You click on a third party link, You will be directed to that third party&rsquo;s site. We strongly advise You to review the Privacy Policy of every site You visit.</p>
 <p>We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.</p>
+<p>This includes the personal websites of individual Inhabit agents, home search and listing pages run by our partners, review sites, and social media. The owners of those sites manage what appears there, and Inhabit Real Estate is not responsible for their content.</p>
+<h2>Artificial Intelligence (AI) Features</h2>
+<p>We welcome helpful technology, and We use it with care. Our home search includes an AI Smart Search option, provided by our listing partner, IDX Broker. When You use it, the words You type are sent to that partner&rsquo;s service so it can find homes that match. Please keep sensitive details, such as financial or health information, out of search boxes.</p>
+<p>We may also use trusted AI tools to help with everyday work, such as drafting and organizing. A real person at Inhabit reviews that work, and decisions about Your home search, Your sale, or Your Personal Data are always made by people. We do not share Your Personal Data with AI tools for the purpose of training them.</p>
 <h2>Changes to this Privacy Policy</h2>
 <p>We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.</p>
 <p>We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the &quot;Last updated&quot; date at the top of this Privacy Policy.</p>

@@ -269,6 +269,22 @@ body.has-sticky{padding-bottom:84px}
 .leads4 .ph,.field input,.field textarea,.finder input,.finder select,.radio{border-radius:9px!important}
 </style>
 <style id="nov12-footer">.legal.legal2{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;justify-content:space-between;opacity:1;font-size:.8rem}.legal2 .l-txt{opacity:.82;display:flex;flex-direction:column;gap:4px}.legal2 .eho{display:inline-flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:600;letter-spacing:.01em}.legal2 .eho img{width:auto;height:46px;background:#fff;padding:4px;border-radius:4px}.legal2 .f-social{display:inline-flex;gap:14px}.legal2 .f-social a{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid rgba(248,240,223,.4);border-radius:50%;color:var(--cream)}.legal2 .f-social a:hover{background:rgba(248,240,223,.14)}.legal2 .f-social svg{width:18px;height:18px;fill:currentColor}.legal2 .l-links{display:inline-flex;flex-wrap:wrap;gap:4px 18px;margin-top:2px}.legal2 .l-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}@media(max-width:640px){.legal.legal2{flex-direction:column;align-items:flex-start}}</style>
+<style id="nov30-search">
+/* Nov 30: Search homes in the top bar. Outlined like the Menu button so Let's talk stays the one solid button.
+   Icon only from 480px to 1279px (where the bar is tight), icon and words from 1280px. Phones: first link in the menu. */
+.nav-search{display:none;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;padding:0 12px;margin-left:auto;
+  color:var(--cream);border:1px solid rgba(248,240,223,.45);text-decoration:none;font-family:var(--sans);font-size:.68rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.nav-search:hover,.nav-search:focus-visible{background:rgba(248,240,223,.12);border-color:var(--cream);color:var(--cream)}
+.nav-search svg{flex:none}
+.nav-search span{display:none}
+.nav-search + .nav-cta{margin-left:10px!important}
+@media(min-width:480px){.nav-search{display:inline-flex}}
+@media(min-width:1060px){.nav-search{margin-left:22px}}
+@media(min-width:1280px){.nav-search{padding:0 18px}.nav-search span{display:inline}}
+.mobile-panel a.mp-search{display:flex;align-items:center;gap:10px}
+.mobile-panel a.mp-search svg{width:18px;height:18px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -276,10 +292,11 @@ body.has-sticky{padding-bottom:84px}
   <div class="nav-in">
     <a class="nav-logo" href="option-1-light-editorial.html"><img src="https://joshjonesshimmer.github.io/inhabit-previews/assets/inhabit-horizontal-orange-cream.png" alt="Inhabit Real Estate, home"></a>
     <nav aria-label="Main"><ul class="nav-links"><li><a href="buying.html">Buying</a></li><li><a href="selling.html" aria-current="page">Selling</a></li><li><a href="sell-and-buy.html">Sell and Buy</a></li><li class="has-sub"><a href="team.html">Our Team</a><ul class="sub"><li><a href="our-story.html">Our Story</a></li><li><a href="careers.html">Careers</a></li></ul></li><li class="has-sub"><a href="community.html">Community</a><ul class="sub"><li><a href="events.html">Events</a></li></ul></li><li><a href="need-advice.html">Need Advice?</a></li></ul></nav>
+    <a class="nav-search" href="https://inhabitthetriangle.idxbroker.com/idx/search/basic" aria-label="Search homes" title="Search homes"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search homes</span></a>
     <a class="btn nav-cta" href="contact.html">Let&rsquo;s talk</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel">Menu</button>
   </div>
-  <nav id="mobile-panel" class="mobile-panel" aria-label="Main, mobile"><a href="buying.html">Buying</a><a href="selling.html" aria-current="page">Selling</a><a href="sell-and-buy.html">Sell and Buy</a><a href="team.html">Our Team</a><a class="sub-link" href="our-story.html">Our Story</a><a class="sub-link" href="careers.html">Careers</a><a href="community.html">Community</a><a class="sub-link" href="events.html">Events</a><a href="need-advice.html">Need Advice?</a><a href="https://inhabitthetriangle.idxbroker.com/idx/search/basic">Browse homes</a><a href="contact.html">Let’s talk</a></nav>
+  <nav id="mobile-panel" class="mobile-panel" aria-label="Main, mobile"><a class="mp-search" href="https://inhabitthetriangle.idxbroker.com/idx/search/basic"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> Search homes</a><a href="buying.html">Buying</a><a href="selling.html" aria-current="page">Selling</a><a href="sell-and-buy.html">Sell and Buy</a><a href="team.html">Our Team</a><a class="sub-link" href="our-story.html">Our Story</a><a class="sub-link" href="careers.html">Careers</a><a href="community.html">Community</a><a class="sub-link" href="events.html">Events</a><a href="need-advice.html">Need Advice?</a><a href="contact.html">Let’s talk</a></nav>
 </header>
 <main id="main">
 <div class="wrap">
