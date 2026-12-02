@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Search banner options (review only)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#003E51;--orange:#C3623A;--orange-ink:#A3502B;--orange-glow:#E59A75;--cream:#F8F0DF;--sand:#EFE3C9;--white:#FFFDF8;
+--sans:"TT Commons Pro Expanded","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;--serif:"EB Garamond",Garamond,Georgia,serif}
+html,body{margin:0;background:var(--cream);overflow:hidden}body{width:1425px}
+img.shot{display:block;width:1425px}
+.o{display:none}.wrap{width:1192px;margin:0 auto}
+.ey{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin:0 0 10px}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.04;margin:0}
+p.s{font-family:var(--serif);font-size:20px;line-height:1.45;margin:12px 0 0}
+/* 1 */
+#o1{background:var(--blue);color:var(--cream);position:relative;height:210px;overflow:hidden}
+#o1 .ph{position:absolute;right:0;top:0;bottom:0;width:46%;background:url(../../assets/photos/sign-field.jpg) center 62%/cover}
+#o1 .ph:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue) 0%,rgba(0,62,81,.55) 30%,rgba(0,62,81,0) 62%)}
+#o1 .wrap{position:relative;padding-top:46px}#o1 .ey{color:var(--orange-glow)}#o1 h1{font-size:52px}#o1 p.s{color:rgba(248,240,223,.88);max-width:560px}
+/* 2 */
+#o2{padding:34px 0 0}
+#o2 .card{background:var(--sand);border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:26px 30px 26px 40px;gap:30px}
+#o2 .ey{color:var(--orange-ink)}#o2 h1{font-size:46px;color:var(--blue)}#o2 p.s{color:#3E6573;max-width:520px}
+#o2 .tri{display:flex;gap:14px}#o2 .tri span{width:150px;height:150px;border-radius:14px;background:center/cover}
+/* 3 */
+#o3{height:170px;position:relative;background:url(../../assets/photos/house-blue-cottage-porch.jpg) center 58%/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cream)}
+#o3:before{content:"";position:absolute;inset:0;background:rgba(0,62,81,.72)}
+#o3 div{position:relative}#o3 h1{font-size:50px}#o3 .rule{width:56px;height:3px;background:var(--orange);margin:14px auto 0;border-radius:2px}#o3 .ey{color:var(--orange-glow)}
+body.v1 #o1,body.v2 #o2,body.v3 #o3{display:block}body.v2 #o2{display:block}body.v3 #o3{display:flex}
+</style></head><body>
+<img class="shot" src="hdr.png" alt="">
+<section class="o" id="o1"><div class="ph"></div><div class="wrap"><p class="ey">Home search</p><h1>Find your place in the Triangle.</h1><p class="s">Homes for sale across Durham, Chapel Hill, Raleigh and the towns in between.</p></div></section>
+<section class="o" id="o2"><div class="wrap"><div class="card"><div><p class="ey">Home search</p><h1>Find your place in the Triangle.</h1><p class="s">Homes for sale across Durham, Chapel Hill, Raleigh and the towns in between.</p></div>
+<div class="tri"><span style="background-image:url(../../assets/photos/cottage-green.jpg)"></span><span style="background-image:url(../../assets/photos/house-craftsman-red-door.jpg)"></span><span style="background-image:url(../../assets/photos/porch-screened.jpg)"></span></div></div></div></section>
+<section class="o" id="o3"><div><p class="ey">Home search</p><h1>Find your place in the Triangle.</h1><div class="rule"></div></div></section>
+<img class="shot" src="body.png" alt="">
+<script>document.body.className='v'+((location.hash.match(/\d/)||['1'])[0]);addEventListener('hashchange',()=>location.reload())</script>
+</body></html>
