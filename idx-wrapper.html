@@ -393,5 +393,68 @@ update();window.addEventListener('scroll',update,{passive:true});})();
  mo.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<style id="dec02-idx">
+/* Dec 2: AI Smart Search hidden for now; broker photo on IDX agent pages. */
+a[href*="/idx/search/smart"],.inh-hide{display:none!important}
+img.inh-agent-photo{object-fit:cover;object-position:center 20%;background:#efe4cc}
+</style>
+<script>
+/* Dec 2: each broker's own photo on their IDX agent pages (active and past sales),
+   in place of IDX's grey placeholder. Matches the photo by the IDX agent number in the address. */
+(function(){
+ var PH={
+  "15905452":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-nata-bozymski-600.jpg",
+  "15905453":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-tammi-brooks-600.jpg",
+  "15905454":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-natalie-shaw-600.jpg",
+  "15905455":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-rebecca-ferguson-600.jpg",
+  "15905456":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-paula-hoge-600.jpg",
+  "15905457":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-sue-fox-600.jpg",
+  "15905458":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-connie-semans-600.jpg",
+  "15905459":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-rebecca-ives-600.jpg",
+  "15905460":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-jennifer-teel-600.jpg",
+  "15905461":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-dave-cherry-600.jpg",
+  "15905462":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-shelby-bishop-600.jpg",
+  "15905463":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-courtney-eason-600.jpg",
+  "15905464":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-tamara-talansky-600.jpg",
+  "15905517":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-liz-dean-600.jpg",
+  "15905518":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-marie-brockenbrough-600.jpg",
+  "15905519":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-elizabeth-barry-600.jpg",
+  "15905520":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-stephanie-ross-600.jpg",
+  "15905521":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-clara-harrison-600.jpg",
+  "15905522":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-emma-gould-600.jpg",
+  "15905523":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-katie-dinsmore-600.jpg",
+  "15905524":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-dara-shain-600.jpg",
+  "15905525":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-candace-jones-600.jpg",
+  "15905526":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshot-eila-voloshen.jpg",
+  "15905527":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-meredith-pope-600.jpg",
+  "15905528":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-jenny-barrier-600.jpg",
+  "15905529":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-katelin-walpole-600.jpg",
+  "15905530":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-noelle-osika-600.jpg",
+  "15905531":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-lee-coggins-600.jpg",
+  "15905532":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-jamie-bey-600.jpg",
+  "15905533":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-jessica-youngblood-600.jpg",
+  "15905534":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-justine-oller-600.jpg",
+  "15905535":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshot-jonathan-rand.jpg",
+  "15905536":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-ryan-lockamy-600.jpg",
+  "15905537":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-jae-yong-600.jpg",
+  "15905538":"https://joshjonesshimmer.github.io/inhabit-previews/assets/photos/headshots/headshot-shan-deberry-600.jpg"};
+ var m=location.pathname.match(/\/idx\/agent\/(\d+)/);
+ function hideSmart(){[].forEach.call(document.querySelectorAll('a[href*="/idx/search/smart"]'),function(a){
+  var p=a.parentNode;if(p&&p.children.length===1&&p.textContent.trim()===a.textContent.trim())p.classList.add('inh-hide');});}
+ function photo(){
+  if(!m||!PH[m[1]])return true;
+  var names=[].map.call(document.querySelectorAll('h1,h2,h3,h4'),function(h){return h.textContent.replace(/\s+/g,' ').trim();});
+  var done=false;
+  [].forEach.call(document.querySelectorAll('img[alt]'),function(i){
+   if(i.classList.contains('inh-agent-photo')){done=true;return;}
+   var a=(i.getAttribute('alt')||'').trim();
+   if(a&&names.indexOf(a)>-1){i.removeAttribute('srcset');i.src=PH[m[1]];i.classList.add('inh-agent-photo');done=true;}});
+  return done;}
+ var ok=false;
+ function run(){try{hideSmart();if(!ok)ok=photo();}catch(e){}}
+ run();
+ new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

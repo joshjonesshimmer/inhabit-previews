@@ -22,6 +22,14 @@
 
   function empty(box) {
     var first = box.getAttribute('data-first') || 'us';
+    // Dec 2: a broker with no current listings shows no empty listings box.
+    // Past sales still show when the broker has them; otherwise the whole section hides.
+    if (box.getAttribute('data-widget')) {
+      box.innerHTML = '';
+      box.classList.add('lst-done', 'lst-none');
+      finish(box, false);
+      return;
+    }
     box.innerHTML =
       '<div class="lst-empty"><p class="lst-empty-t">' +
       (box.getAttribute('data-widget') ? 'No homes listed right now' : 'Find your next home') + '</p>' +
@@ -110,7 +118,8 @@
     if (document.getElementById('lst-sold-css')) return;
     var s = document.createElement('style');
     s.id = 'lst-sold-css';
-    s.textContent = '.lst-sold{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;' +
+    s.textContent = '.lst-box.lst-none{min-height:0}.lst-box.lst-none .lst-sold{margin-top:0}' +
+      '.lst-sold{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;' +
       'background:var(--sand,#efe4cc);border-radius:14px;padding:22px 24px}' +
       '.lst-sold h3{font-family:var(--serif);font-size:1.3rem;color:var(--blue);margin:0 0 4px}' +
       '.lst-sold p{margin:0;max-width:52ch}';
